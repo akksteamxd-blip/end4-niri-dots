@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Niri + end4
+Comment=Niri with the end4-niri quickshell
+Exec=env NIRI_CONFIG=@HOME@/.config/niri-end4/config.kdl niri-session
+Type=Application
+DesktopNames=niri

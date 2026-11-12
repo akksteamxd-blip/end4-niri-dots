@@ -1,0 +1,127 @@
+# end4-niri — зависимости для Arch-based (CachyOS/EndeavourOS/Manjaro и т.п.)
+#
+# Проще всего установить всё одной командой через yay (он умеет и repo, и AUR):
+#
+#   yay -S --needed $(grep -v '^#' deps-arch.txt | grep -v '^$' | tr '\n' ' ')
+#
+# ВАЖНО: нужен именно форк quickshell от end-4 (illogical-impulse-quickshell-git),
+# обычный quickshell из repo может не подойти.
+#
+# niri и базовые wayland-компоненты предполагаются уже установленными.
+
+# --- shell ---
+illogical-impulse-quickshell-git
+cpptrace
+jemalloc
+mesa
+qt6-declarative
+qt6-base
+qt6-svg
+qt6-5compat
+qt6-avif-image-plugin
+qt6-imageformats
+qt6-multimedia
+qt6-positioning
+qt6-quicktimeline
+qt6-sensors
+qt6-tools
+qt6-translations
+qt6-virtualkeyboard
+qt6-wayland
+kirigami
+kdialog
+syntax-highlighting
+libdrm
+libpipewire
+libxcb
+wayland
+
+# --- базовые утилиты ---
+bc
+cliphist
+cmake
+curl
+wget
+ripgrep
+jq
+go-yq
+rsync
+xdg-user-dirs
+
+# --- аудио / яркость / питание ---
+cava
+pavucontrol-qt
+wireplumber
+pipewire-pulse
+libdbusmenu-gtk3
+playerctl
+geoclue
+brightnessctl
+ddcutil
+upower
+
+# --- шрифты, темы, терминал ---
+adw-gtk-theme-git
+breeze
+breeze-plus
+darkly-bin
+eza
+fish
+fontconfig
+kitty
+matugen
+otf-space-grotesk
+starship
+ttf-jetbrains-mono-nerd
+ttf-material-symbols-variable-git
+ttf-readex-pro
+ttf-rubik-vf
+ttf-twemoji
+
+# --- keyring / polkit / сеть ---
+bluedevil
+gnome-keyring
+networkmanager
+plasma-nm
+polkit-kde-agent
+dolphin
+systemsettings
+
+# --- порталы ---
+xdg-desktop-portal
+xdg-desktop-portal-kde
+xdg-desktop-portal-gtk
+
+# --- python / рендер latex (micromatch) ---
+clang
+uv
+gtk4
+libadwaita
+libsoup3
+libportal-gtk4
+gobject-introspection
+illogical-impulse-microtex-git
+tinyxml2
+gtkmm3
+gtksourceviewmm
+cairomm
+
+# --- скриншоты / виджеты / прочее ---
+hyprshot
+slurp
+swappy
+tesseract
+tesseract-data-eng
+wf-recorder
+hyprsunset
+wl-clipboard
+fuzzel
+glib2
+imagemagick
+hyprpicker
+songrec
+translate-shell
+wlogout
+libqalculate
+wtype
+ydotool

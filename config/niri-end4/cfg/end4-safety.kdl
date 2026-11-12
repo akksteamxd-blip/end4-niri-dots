@@ -1,0 +1,3 @@
+binds {
+    Mod+Ctrl+Shift+Q hotkey-overlay-title="end4: kill shell" { spawn-sh "$HOME/.local/bin/end4-niri-kill"; }
+}

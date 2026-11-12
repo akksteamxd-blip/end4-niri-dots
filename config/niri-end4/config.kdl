@@ -1,0 +1,30 @@
+include "./cfg/animation.kdl"
+include "./cfg/autostart.kdl"
+include "./cfg/keybinds.kdl"
+include "./cfg/input.kdl"
+include "./cfg/display.kdl"
+include "./cfg/layout.kdl"
+include "./cfg/rules.kdl"
+include "./cfg/misc.kdl"
+
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+spawn-at-startup "systemctl" "--user" "unset-environment" "NIRI_CONFIG"
+
+include "./cfg/end4-binds.kdl"
+
+include "./cfg/end4-safety.kdl"
+
+blur {
+    passes 3
+    offset 4.0
+    noise 0.02
+    saturation 1.5
+}
+
+include optional=true "./cfg/end4-widget-blur.kdl"

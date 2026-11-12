@@ -1,0 +1,10 @@
+# local / generated
+*.log
+*.swap
+.DS_Store
+# python venv (created by install.sh)
+.venv/
+# local backups
+*.bak
+*.bak-*
+*.save

@@ -1,0 +1,10 @@
+// ────────────── Output Configuration ──────────────
+// You can run `niri msg outputs` to get the correct name for your displays.
+// You will have to remove "/-" and edit it before it takes effect.
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs
+
+output "EDP-1" {
+    mode "2880x1920@120.000" // Set resolution and refresh rate
+    variable-refresh-rate
+    scale 1.75 // No scaling (use 2 for HiDPI)
+}

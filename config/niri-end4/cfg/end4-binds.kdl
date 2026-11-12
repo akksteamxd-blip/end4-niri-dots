@@ -1,0 +1,33 @@
+// Сгенерировано end4-niri-binds.py — правь скрипт, а не этот файл.
+binds {
+    Mod+A hotkey-overlay-title="end4: sidebarLeft toggle" { spawn-sh "qs -c end4-niri ipc call sidebarLeft toggle"; }
+    Mod+B hotkey-overlay-title="end4: sidebarLeft toggle" { spawn-sh "qs -c end4-niri ipc call sidebarLeft toggle"; }
+    Mod+Alt+O hotkey-overlay-title="end4: sidebarLeft toggle" { spawn-sh "qs -c end4-niri ipc call sidebarLeft toggle"; }
+    Mod+N hotkey-overlay-title="end4: sidebarRight toggle" { spawn-sh "qs -c end4-niri ipc call sidebarRight toggle"; }
+    Mod+Alt+K hotkey-overlay-title="end4: osk toggle" { spawn-sh "qs -c end4-niri ipc call osk toggle"; }
+    Mod+M hotkey-overlay-title="end4: mediaControls toggle" { spawn-sh "qs -c end4-niri ipc call mediaControls toggle"; }
+    Mod+G hotkey-overlay-title="end4: overlay toggle" { spawn-sh "qs -c end4-niri ipc call overlay toggle"; }
+    Mod+Alt+J hotkey-overlay-title="end4: bar toggle" { spawn-sh "qs -c end4-niri ipc call bar toggle"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -c end4-niri ipc call brightness increment || brightnessctl s 5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -c end4-niri ipc call brightness decrement || brightnessctl s 5%-"; }
+    Mod+Ctrl+T hotkey-overlay-title="end4: wallpaperSelector toggle" { spawn-sh "qs -c end4-niri ipc call wallpaperSelector toggle"; }
+    Mod+Ctrl+Alt+T hotkey-overlay-title="end4: wallpaperSelector random" { spawn-sh "qs -c end4-niri ipc call wallpaperSelector random"; }
+    Mod+Shift+S hotkey-overlay-title="end4: region screenshot" { spawn-sh "qs -c end4-niri ipc call region screenshot"; }
+    Mod+Shift+A hotkey-overlay-title="end4: region search" { spawn-sh "qs -c end4-niri ipc call region search"; }
+    Mod+Shift+X hotkey-overlay-title="end4: region ocr" { spawn-sh "qs -c end4-niri ipc call region ocr"; }
+    Mod+Shift+T hotkey-overlay-title="end4: screenTranslator translate" { spawn-sh "qs -c end4-niri ipc call screenTranslator translate"; }
+    Mod+Shift+R hotkey-overlay-title="end4: region record" { spawn-sh "qs -c end4-niri ipc call region record"; }
+    Mod+Alt+R hotkey-overlay-title="end4: region record" { spawn-sh "qs -c end4-niri ipc call region record"; }
+    Mod+D hotkey-overlay-title="end4: search" { spawn-sh "qs -c end4-niri ipc call search toggle"; }
+    Mod+Alt+Shift+S hotkey-overlay-title="end4: settings" { spawn-sh "qs -c end4-niri ipc call settings toggle"; }
+    Mod+Shift+Q hotkey-overlay-title="end4: session menu" { spawn-sh "qs -c end4-niri ipc call session toggle"; }
+    Mod+Alt+L hotkey-overlay-title="end4: lock" { spawn-sh "qs -c end4-niri ipc call lock activate"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioPlay allow-when-locked=true { spawn-sh "qs -c end4-niri ipc call mpris playPause"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "qs -c end4-niri ipc call mpris pauseAll"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "qs -c end4-niri ipc call mpris next"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "qs -c end4-niri ipc call mpris previous"; }
+}

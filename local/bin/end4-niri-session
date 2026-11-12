@@ -1,0 +1,5 @@
+#!/bin/sh
+gnome-keyring-daemon --start --components=secrets >/dev/null 2>&1 &
+wl-paste --type text --watch sh -c "cliphist store && qs -c end4-niri ipc call cliphistService update" &
+wl-paste --type image --watch sh -c "cliphist store && qs -c end4-niri ipc call cliphistService update" &
+exec "$HOME/.local/bin/end4-niri"

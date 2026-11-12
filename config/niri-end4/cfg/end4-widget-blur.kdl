@@ -1,0 +1,7 @@
+// Managed by the end4-niri shell (Widgets > Blur widgets).
+blur {
+    passes 3
+    offset 4.1
+    noise 0.02
+    saturation 1.5
+}
