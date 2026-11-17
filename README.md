@@ -32,7 +32,7 @@ deps-arch.txt                       список зависимостей для
 ## Установка
 
 ```bash
-git clone <этот-репозиторий> ~/end4-niri-dots    # или распакуй архив
+git clone https://github.com/akksteamxd-blip/end4-niri-dots ~/end4-niri-dots
 cd ~/end4-niri-dots
 ./install.sh --deps            # поставит пакеты и создаст venv (долго, нужен sudo)
 ```
