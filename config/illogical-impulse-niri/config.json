@@ -127,7 +127,7 @@
         "wallpaperAnimation": "magic",
         "wallpaperPath": "/home/user/Изображения/Wallpapers/blapples-card_after_training77_converted.jpg",
         "widgets": {
-            "blurRadius": 32.48680734536082,
+            "blurRadius": 31.72163337628866,
             "blurWidgets": true,
             "calendar": {
                 "enable": false,
@@ -184,7 +184,7 @@
                 "styleLocked": "cookie",
                 "x": 235,
                 "y": 225,
-                "z": 59
+                "z": 77
             },
             "customImage": {
                 "enable": false,
@@ -230,11 +230,11 @@
                 "z": 0
             },
             "images": {
-                "enable": false,
+                "enable": true,
                 "placementStrategy": "free",
-                "x": 400,
-                "y": 100,
-                "z": 0
+                "x": 1320,
+                "y": 660,
+                "z": 78
             },
             "media": {
                 "backgroundShape": "Cookie4Sided",
@@ -246,7 +246,7 @@
                 "sizeMode": "1x3",
                 "x": 1188,
                 "y": 936,
-                "z": 64
+                "z": 79
             },
             "menuHidden": [
             ],
@@ -263,9 +263,9 @@
                 "vertical": false,
                 "x": 1200,
                 "y": 60,
-                "z": 63
+                "z": 73
             },
-            "shadow": true,
+            "shadow": false,
             "sticker": {
                 "enable": false,
                 "items": [
@@ -295,7 +295,7 @@
                 "y": 100,
                 "z": 0
             },
-            "transparency": 0.4606568113772455,
+            "transparency": 0.49934505988023953,
             "userCard": {
                 "enable": false,
                 "placementStrategy": "free",
@@ -323,7 +323,7 @@
                 "sizeMode": "1x3",
                 "x": 36,
                 "y": 924,
-                "z": 65
+                "z": 76
             },
             "worldClock": {
                 "clockCount": 4,
@@ -342,7 +342,7 @@
                 "z": 0
             }
         },
-        "widgetsLocked": true
+        "widgetsLocked": false
     },
     "bar": {
         "aiUsage": {
@@ -466,11 +466,6 @@
             {
                 "mode": "pills",
                 "radius": 12,
-                "widget": "batteryIndicator"
-            },
-            {
-                "mode": "pills",
-                "radius": 12,
                 "widget": "powerButton"
             },
             {
@@ -488,6 +483,12 @@
                 "mode": "pills",
                 "radius": 10,
                 "widget": "launcherButton"
+            },
+            {
+                "borderWidth": 0,
+                "mode": "pills",
+                "radius": 9,
+                "widget": "batteryIndicator"
             }
         ],
         "workspaces": {
@@ -931,7 +932,7 @@
         "pomodoro": {
             "breakTime": 300,
             "cyclesBeforeLongBreak": 4,
-            "focus": 1500,
+            "focus": 1200,
             "longBreak": 900
         },
         "secondPrecision": false,

@@ -8,3 +8,5 @@
 *.bak
 *.bak-*
 *.save
+# shell runtime state (shared presets list)
+config/illogical-impulse-niri/shared_presets.json
