@@ -37,7 +37,9 @@ AbstractWidget {
         animation: Appearance.animation.elementResize.numberAnimation.createObject(this)
     }
 
-    draggable: placementStrategy === "free" && !Config.options.background.widgetsLocked
+    // Clock stays draggable even when auto-placement is selected; dragging switches it to free.
+    property bool alwaysDraggable: false
+    draggable: (placementStrategy === "free" || alwaysDraggable) && !Config.options.background.widgetsLocked
 
     function requestDelete() {
         Config.options.background.widgets[root.configEntryName].enable = false
@@ -49,6 +51,8 @@ AbstractWidget {
     }
 
     function commitPosition() {
+        if (configEntry.placementStrategy !== "free")
+            configEntry.placementStrategy = "free";
         configEntry.x = root.x;
         configEntry.y = root.y;
         configEntry.z = root.z;

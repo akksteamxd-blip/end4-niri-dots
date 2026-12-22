@@ -12,12 +12,17 @@ AbstractBackgroundWidget {
     id: root
 
     configEntryName: "clock"
+    alwaysDraggable: true
 
     implicitHeight: contentColumn.implicitHeight
     implicitWidth: contentColumn.implicitWidth
 
     readonly property string clockStyle: GlobalStates.screenLocked ? Config.options.background.widgets.clock.styleLocked : Config.options.background.widgets.clock.style
-    readonly property bool forceCenter: (GlobalStates.screenLocked && Config.options.lock.centerClock)
+    // On niri the desktop clock is covered by the lock surface, which draws its own clock.
+    // Moving the hidden desktop clock to the center as well only makes the lock fade look
+    // like two clocks flying at once, so keep it at its normal place there.
+    readonly property bool forceCenter: (GlobalStates.screenLocked && Config.options.lock.centerClock
+        && (root.isLockSurfaceClock || WM.compositor !== "niri"))
     readonly property bool shouldShow: (!Config.options.background.widgets.clock.showOnlyWhenLocked || GlobalStates.screenLocked)
     readonly property string customClockColorKey: Config.options.background.widgets.clock.color ?? ""
     readonly property color resolvedClockColor: {
@@ -27,13 +32,101 @@ AbstractBackgroundWidget {
     }
     property bool wallpaperSafetyTriggered: false
     needsColText: clockStyle === "digital" || clockStyle === "daily"
+
+    // The lock surface lives in a separate Wayland surface. Remember where the clock is
+    // on the desktop so its copy on the lock screen can start from the same point instead
+    // of animating in from the top-left corner.
+    property bool isLockSurfaceClock: false
+    property string screenName: ""
+
     x: forceCenter ? ((root.screenWidth - root.width) / 2) : targetX
     y: forceCenter ? ((root.screenHeight - root.height) / 2) : targetY
     visibleWhenLocked: true
 
+    function rememberDesktopPosition() {
+        if (root.isLockSurfaceClock || !root.screenName || GlobalStates.screenLocked) return
+        GlobalStates.setDesktopClockPosition(root.screenName, root.x, root.y)
+    }
+    onXChanged: rememberDesktopPosition()
+    onYChanged: rememberDesktopPosition()
+
+    // The lock‑surface copy is created before the parent LockSurface resolves its
+    // screenName, and before the Wayland surface has its final geometry.
+    // Keep retrying until both are available, then fly to centre.
+    Component.onCompleted: {
+        if (root.isLockSurfaceClock) lockEntrancePoller.start()
+    }
+
+    Timer {
+        id: lockEntrancePoller
+        interval: 50
+        repeat: true
+        property int tries: 0
+        onTriggered: {
+            tries++
+            if (!root.screenName || root.screenWidth <= 0 || root.screenHeight <= 0) {
+                if (tries >= 60) {
+                    // 60 × 50 ms = 3 s – bail out.
+                    stop()
+                }
+                return
+            }
+            stop()
+
+            // Disable the regular Behavior while we run the explicit animation.
+            root.animateXPos = false
+            root.animateYPos = false
+
+            // Snap to the desktop position first so the animation starts from there.
+            var pos = GlobalStates.desktopClockPosition(root.screenName)
+            if (pos) {
+                root.x = pos.x
+                root.y = pos.y
+            } else {
+                root.x = 0
+                root.y = 0
+            }
+
+            // Now animate from that snap position to the screen centre.
+            lockFlyX.from = root.x
+            lockFlyY.from = root.y
+            lockFlyX.to = (root.screenWidth - root.width) / 2
+            lockFlyY.to = (root.screenHeight - root.height) / 2
+            lockFlyToCenter.start()
+        }
+    }
+
+    ParallelAnimation {
+        id: lockFlyToCenter
+        NumberAnimation {
+            id: lockFlyX
+            target: root
+            property: "x"
+            duration: Appearance.animation.elementMove.duration
+            easing.type: Appearance.animation.elementMove.type
+            easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
+        }
+        NumberAnimation {
+            id: lockFlyY
+            target: root
+            property: "y"
+            duration: Appearance.animation.elementMove.duration
+            easing.type: Appearance.animation.elementMove.type
+            easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
+        }
+        onStopped: {
+            // Restore the centred binding and re‑enable the Behavior.
+            root.x = Qt.binding(() => root.forceCenter ? ((root.screenWidth - root.width) / 2) : root.targetX)
+            root.y = Qt.binding(() => root.forceCenter ? ((root.screenHeight - root.height) / 2) : root.targetY)
+            root.animateXPos = true
+            root.animateYPos = true
+        }
+    }
+
     function restoreXYBinding() {
         root.x = Qt.binding(() => root.forceCenter ? ((root.screenWidth - root.width) / 2) : root.targetX);
         root.y = Qt.binding(() => root.forceCenter ? ((root.screenHeight - root.height) / 2) : root.targetY);
+        root.z = Qt.binding(() => root.targetZ);
     }
 
     property var textHorizontalAlignment: {

@@ -32,12 +32,12 @@
         },
         "icons": {
             "darkVariant": "",
-            "dynamicColor": true,
+            "dynamicColor": false,
             "followScheme": true,
             "keepGenerated": 6,
             "lightVariant": "",
             "preventBreezeOverride": true,
-            "theme": "Tela"
+            "theme": "Tela-dark"
         },
         "palette": {
             "accentColor": "",
@@ -125,17 +125,17 @@
         "splitSide": "left",
         "thumbnailPath": "",
         "wallpaperAnimation": "magic",
-        "wallpaperPath": "/home/user/Изображения/Wallpapers/blapples-card_after_training77_converted.jpg",
+        "wallpaperPath": "/home/user/Изображения/Wallpapers/blapples-wallhaven-8g8q32.jpg",
         "widgets": {
-            "blurRadius": 31.72163337628866,
+            "blurRadius": 15.436823453608246,
             "blurWidgets": true,
             "calendar": {
-                "enable": false,
+                "enable": true,
                 "placementStrategy": "free",
                 "sizeMode": "2x2",
-                "x": 1260,
-                "y": 96,
-                "z": 23
+                "x": 36,
+                "y": 648,
+                "z": 106
             },
             "clock": {
                 "color": "",
@@ -173,7 +173,7 @@
                 "pixel": {
                     "orientation": "vertical"
                 },
-                "placementStrategy": "leastBusy",
+                "placementStrategy": "free",
                 "quote": {
                     "enable": false,
                     "followClock": false,
@@ -182,9 +182,9 @@
                 "showOnlyWhenLocked": false,
                 "style": "cookie",
                 "styleLocked": "cookie",
-                "x": 235,
-                "y": 225,
-                "z": 77
+                "x": 708,
+                "y": 432,
+                "z": 115
             },
             "customImage": {
                 "enable": false,
@@ -232,9 +232,9 @@
             "images": {
                 "enable": true,
                 "placementStrategy": "free",
-                "x": 1320,
-                "y": 660,
-                "z": 78
+                "x": 1332,
+                "y": 684,
+                "z": 114
             },
             "media": {
                 "backgroundShape": "Cookie4Sided",
@@ -244,18 +244,18 @@
                 "showLyrics": false,
                 "showTitles": true,
                 "sizeMode": "1x3",
-                "x": 1188,
-                "y": 936,
-                "z": 79
+                "x": 1200,
+                "y": 960,
+                "z": 96
             },
             "menuHidden": [
             ],
             "notes": {
-                "enable": false,
+                "enable": true,
                 "placementStrategy": "free",
-                "x": 400,
-                "y": 100,
-                "z": 0
+                "x": 12,
+                "y": 216,
+                "z": 110
             },
             "resources": {
                 "enable": true,
@@ -263,7 +263,7 @@
                 "vertical": false,
                 "x": 1200,
                 "y": 60,
-                "z": 73
+                "z": 112
             },
             "shadow": false,
             "sticker": {
@@ -281,12 +281,12 @@
                 "z": 0
             },
             "timers": {
-                "enable": false,
+                "enable": true,
                 "placementStrategy": "free",
                 "vertical": false,
-                "x": 400,
-                "y": 100,
-                "z": 0
+                "x": 24,
+                "y": 60,
+                "z": 103
             },
             "todo": {
                 "enable": false,
@@ -295,7 +295,7 @@
                 "y": 100,
                 "z": 0
             },
-            "transparency": 0.49934505988023953,
+            "transparency": 0.6431044161676647,
             "userCard": {
                 "enable": false,
                 "placementStrategy": "free",
@@ -323,7 +323,7 @@
                 "sizeMode": "1x3",
                 "x": 36,
                 "y": 924,
-                "z": 76
+                "z": 92
             },
             "worldClock": {
                 "clockCount": 4,
@@ -396,7 +396,8 @@
                 "resources"
             ],
             "middleLayout": [
-                "clockWidget"
+                "clockWidget",
+                "weatherBar"
             ],
             "rightLayout": [
                 "sysTray",
@@ -836,7 +837,7 @@
             "clicklessCornerVerticalOffset": 1,
             "cornerRegionHeight": 5,
             "cornerRegionWidth": 250,
-            "enable": true,
+            "enable": false,
             "valueScroll": true,
             "visualize": false
         },
@@ -889,10 +890,6 @@
                     },
                     {
                         "size": 1,
-                        "type": "idleInhibitor"
-                    },
-                    {
-                        "size": 1,
                         "type": "mic"
                     },
                     {
@@ -902,6 +899,10 @@
                     {
                         "size": 2,
                         "type": "nightLight"
+                    },
+                    {
+                        "size": 1,
+                        "type": "powerProfile"
                     }
                 ]
             },
@@ -972,7 +973,7 @@
         "wallhavenPurity": "100",
         "wallhavenQuery": "",
         "wallhavenRatios": "",
-        "wallhavenSorting": "date_added",
+        "wallhavenSorting": "hot",
         "wallhavenTopRange": "1y"
     },
     "windows": {

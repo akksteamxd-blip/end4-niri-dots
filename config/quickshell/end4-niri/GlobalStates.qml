@@ -26,6 +26,15 @@ Singleton {
     property bool regionSelectorOpen: false
     property bool searchOpen: false
     property bool screenLocked: false
+    property var desktopClockPositions: ({})
+    function setDesktopClockPosition(screenName, x, y) {
+        if (!screenName) return
+        root.desktopClockPositions[screenName] = { x: x, y: y }
+    }
+    function desktopClockPosition(screenName) {
+        if (!screenName) return null
+        return root.desktopClockPositions[screenName] ?? null
+    }
     property bool screenLockContainsCharacters: false
     property bool screenUnlockFailed: false
     property bool screenTranslatorOpen: false

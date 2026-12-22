@@ -179,6 +179,7 @@ Item {
             wallpaperScale: 1
             wallpaperSafetyTriggered: root.wallpaperSafetyTriggered
             wallpaperItem: root.wallpaperItem
+            screenName: root.screen.name
         }
     }
     Component {

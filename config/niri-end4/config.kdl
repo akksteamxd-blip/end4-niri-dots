@@ -8,11 +8,7 @@ include "./cfg/rules.kdl"
 include "./cfg/misc.kdl"
 
 
-gestures {
-    hot-corners {
-        off
-    }
-}
+include "./cfg/gestures.kdl"
 
 spawn-at-startup "systemctl" "--user" "unset-environment" "NIRI_CONFIG"
 
@@ -28,3 +24,9 @@ blur {
 }
 
 include optional=true "./cfg/end4-widget-blur.kdl"
+
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" "prefer-dark"
+environment {
+    GTK_THEME "Adwaita:dark"
+}
+

@@ -1,0 +1,74 @@
+// ────────────── Жесты (niri-tablet) ──────────────
+// Тачскрин-жесты требуют сборки niri с патчами niri-tablet
+// (см. ~/dotfiles/niri-tablet). Обычный niri не понимает узлы
+// touchscreen-swipe / touchscreen-edge-swipe / touchscreen-corner-swipe.
+//
+// Проверить, что запущен пропатченный niri:
+//     niri validate -c ~/.config/niri-end4/config.kdl   # должен принять gestures
+//
+// Отладка: раскомментируй debug-log ниже, воспроизведи жест, затем
+//     journalctl --user -u niri.service --since -10m | grep gesture-debug
+
+gestures {
+    // Уголки самого niri выключены: открытием панелей управляют
+    // corner-свайпы ниже.
+    hot-corners {
+        off
+    }
+
+    // Показывать точки под пальцами во время мульти-жеста (демо/отладка).
+    // Раскомментируй, чтобы убедиться, что жесты распознаются.
+    // show-touch-points "gestures"
+
+    // Пособытийный лог жестов (info, применяется с ближайшего касания).
+    // debug-log
+
+    // ── Мульти-тач ───────────────────────────────────────────────
+    touchscreen-swipe {
+        // Базовое число пальцев для анимированных свайпов и `tap`.
+        fingers 3
+
+        // Горизонтальный свайп 3 пальцами: прокрутка вида по колонкам
+        // ("resize-column" вместо этого менял бы ширину окна).
+        horizontal-swipe "move-view"
+
+        // Тап 3 пальцами — развернуть/восстановить колонку.
+        tap { maximize-column; }
+
+        // На один палец больше (4): тап — обзор niri,
+        // вертикальные свайпы тоже переключают обзор.
+        tap-more        { toggle-overview; }
+        swipe-more-up   { toggle-overview; }
+        swipe-more-down { toggle-overview; }
+
+        // 3 пальца: задержать ~400 мс и свайпнуть — двигать окно
+        // (колонка влево/вправо, рабочая область вверх/вниз).
+        hold {
+            left  { move-column-left; }
+            right { move-column-right; }
+            up    { move-window-to-workspace-up; }
+            down  { move-window-to-workspace-down; }
+        }
+    }
+
+    // ── Свайп одним пальцем от края ──────────────────────────────
+    touchscreen-edge-swipe {
+        // Свайп ВНИЗ от верхнего края → поиск end4.
+        top    { spawn-sh "qs -c end4-niri ipc call search toggle"; }
+        // Свайп ВВЕРХ от нижнего края → экранная клавиатура end4.
+        bottom { spawn-sh "qs -c end4-niri ipc call osk toggle"; }
+        // Свайп ВНУТРЬ от боков → фокус колонки влево/вправо.
+        left   { focus-column-left; }
+        right  { focus-column-right; }
+    }
+
+    // ── Диагональный свайп из угла ───────────────────────────────
+    // Свайпать по диагонали внутрь от угла (в стороне от угла должно
+    // быть строгое движение — прямые свайпы у края края не считаются).
+    touchscreen-corner-swipe {
+        bottom-left  { spawn-sh "qs -c end4-niri ipc call sidebarLeft toggle"; }
+        bottom-right { spawn-sh "qs -c end4-niri ipc call sidebarRight toggle"; }
+        top-left     { spawn-sh "qs -c end4-niri ipc call sidebarLeft toggle"; }
+        top-right    { spawn-sh "qs -c end4-niri ipc call sidebarRight toggle"; }
+    }
+}

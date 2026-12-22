@@ -34,7 +34,7 @@ binds {
     Mod+Up                              { focus-window-up; }
     Mod+K                               { focus-window-up; }
     Mod+Down                            { focus-window-down; }
-    Mod+J                               { focus-window-down; }
+    Mod+Alt+J                               { focus-window-down; }
 
     Mod+CTRL+Left                       { move-column-left; }
     Mod+CTRL+H                          { move-column-left; }

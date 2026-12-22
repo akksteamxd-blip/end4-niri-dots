@@ -10,7 +10,7 @@
 Если сочетание Hyprland занято биндом niri:
   1) бинд niri переезжает на Mod+Alt+<клавиша> (если это однострочный бинд и там свободно),
      а клавиша достаётся шеллу;
-  2) для клавиш из --keep-niri (по умолчанию Mod+J, Mod+K, Mod+O) бинд niri остаётся,
+  2) для клавиш из --keep-niri (по умолчанию Mod+K, Mod+O) бинд niri остаётся,
      а шелл получает вариант с Alt;
   3) иначе бинд шелла пропускается (так сохраняется аварийный CTRL+ALT+Delete = quit).
 После записи конфиг проверяется через `niri validate`; при ошибке всё откатывается.
@@ -161,8 +161,8 @@ def parse_lua():
 
 def main():
     ap = argparse.ArgumentParser(description="Бинды end4 из Hyprland -> niri-end4")
-    ap.add_argument("--keep-niri", nargs="*", default=["Mod+J", "Mod+K", "Mod+O"], metavar="KEY",
-                    help="клавиши, где бинд niri остаётся (по умолчанию Mod+J Mod+K Mod+O; "
+    ap.add_argument("--keep-niri", nargs="*", default=["Mod+K", "Mod+O"], metavar="KEY",
+                    help="клавиши, где бинд niri остаётся (по умолчанию Mod+K Mod+O; "
                          "без значений = не защищать ничего)")
     ap.add_argument("--dry-run", action="store_true", help="только показать план, ничего не писать")
     args = ap.parse_args()

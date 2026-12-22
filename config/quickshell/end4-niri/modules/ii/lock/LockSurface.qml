@@ -32,6 +32,9 @@ MouseArea {
         return MprisController.activePlayer
     }
 
+    // Resolved up to the WlSessionLockSurface that hosts this component.
+    property string screenName: ""
+
     property var    artUrl:      activePlayer?.trackArtUrl ?? ""
     readonly property color toolbarColor: Config.options.appearance.uiBackground === "oled" ? "#000000" : Appearance.m3colors.m3surfaceContainer
 
@@ -70,6 +73,15 @@ MouseArea {
 
     // Init
     Component.onCompleted: {
+        // Resolve the WlSessionLockSurface that hosts this component (used by the lock clock).
+        let p = root.parent
+        while (p) {
+            if (p.screen !== undefined && p.screen !== null && p.screen.name !== undefined) {
+                root.screenName = p.screen.name
+                break
+            }
+            p = p.parent
+        }
         forceFieldFocus();
         toolbarScale = 1;
         toolbarOpacity = 1;
@@ -146,6 +158,8 @@ MouseArea {
                 wallpaperScale: 1
                 placementStrategy: "free"
                 enabled: false
+                isLockSurfaceClock: true
+                screenName: root.screenName
             }
         }
     }

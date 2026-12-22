@@ -55,7 +55,3 @@ layer-rule {
     place-within-backdrop true
 }
 
-layer-rule {
-    match namespace="^quickshell:wallpaper$"
-    place-within-backdrop true
-}

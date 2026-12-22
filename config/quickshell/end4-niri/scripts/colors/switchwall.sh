@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-QUICKSHELL_CONFIG_NAME="ii"
+QUICKSHELL_CONFIG_NAME="end4-niri"
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
@@ -14,6 +14,36 @@ terminalscheme="$SCRIPT_DIR/terminal/scheme-base.json"
 
 # shellcheck source=../lib/config.sh
 source "$SCRIPT_DIR/../lib/config.sh"
+
+# Возвращает список мониторов в формате, похожем на `hyprctl monitors -j`.
+# Под niri берём логические размеры/позицию из `niri msg -j outputs`.
+monitors_json() {
+    if command -v hyprctl >/dev/null 2>&1 && hyprctl monitors -j >/dev/null 2>&1; then
+        hyprctl monitors -j
+    elif command -v niri >/dev/null 2>&1 && niri msg -j outputs >/dev/null 2>&1; then
+        niri msg -j outputs | jq '[to_entries[] | {
+            name: .key,
+            width: .value.logical.width,
+            height: .value.logical.height,
+            scale: .value.logical.scale,
+            x: .value.logical.x,
+            y: .value.logical.y
+        }]'
+    else
+        echo '[]'
+    fi
+}
+
+# Активный (focused) монитор в том же формате.
+focused_monitor_json() {
+    if command -v hyprctl >/dev/null 2>&1 && hyprctl monitors -j >/dev/null 2>&1; then
+        hyprctl monitors -j | jq '.[] | select(.focused)'
+    elif command -v niri >/dev/null 2>&1 && niri msg -j focused-output >/dev/null 2>&1; then
+        niri msg -j focused-output | jq '{name: .name, width: .logical.width, height: .logical.height, scale: .logical.scale, x: .logical.x, y: .logical.y}'
+    else
+        echo '{}'
+    fi
+}
 
 handle_kde_material_you_colors() {
     if [ -f "$SHELL_CONFIG_FILE" ]; then
@@ -62,7 +92,7 @@ handle_kde_material_you_colors() {
         konsole_lock_backup
     fi
 
-    : # kde wrapper disabled in end4-niri
+    "$XDG_CONFIG_HOME"/matugen/templates/kde/kde-material-you-colors-wrapper.sh --scheme-variant "$kde_scheme_variant"
 
     if [[ "$lock_konsole" == "true" ]]; then
         konsole_lock_restore
@@ -77,11 +107,11 @@ handle_kde_material_you_colors() {
 pre_process() {
     local mode_flag="$1"
     if [[ "$mode_flag" == "dark" ]]; then
-        : 'prefer-dark'
-        : 'adw-gtk3-dark'
+        gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+        gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
     elif [[ "$mode_flag" == "light" ]]; then
-        : 'prefer-light'
-        : 'adw-gtk3'
+        gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
+        gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3'
     fi
 
     if [ ! -d "$CACHE_DIR"/user/generated ]; then
@@ -152,8 +182,8 @@ check_and_prompt_upscale() {
     if [ -f "$SHELL_CONFIG_FILE" ] && [ "$(jq -r '.background.collage.enable // false' "$SHELL_CONFIG_FILE")" == "true" ]; then
         return
     fi
-    min_width_desired="$(hyprctl monitors -j | jq '([.[].width] | max)' | xargs)"
-    min_height_desired="$(hyprctl monitors -j | jq '([.[].height] | max)' | xargs)"
+    min_width_desired="$(monitors_json | jq '([.[].width] | max)' | xargs)"
+    min_height_desired="$(monitors_json | jq '([.[].height] | max)' | xargs)"
 
     if command -v identify &>/dev/null && [ -f "$img" ]; then
         local img_width img_height
@@ -277,10 +307,12 @@ switch() {
         categorize_wallpaper "$imgpath" &
     fi
 
-    read scale screenx screeny screensizey < <(hyprctl monitors -j | jq '.[] | select(.focused) | .scale, .x, .y, .height' | xargs)
-    cursorposx=$(hyprctl cursorpos -j | jq '.x' 2>/dev/null) || cursorposx=960
+    read -r scale screenx screeny screensizey < <(focused_monitor_json | jq -r '[.scale // 1, .x // 0, .y // 0, .height // 1080] | @tsv')
+    cursorposx=$(hyprctl cursorpos -j 2>/dev/null | jq '.x' 2>/dev/null)
+    [[ "$cursorposx" =~ ^-?[0-9]+$ ]] || cursorposx=960
     cursorposx=$(bc <<< "scale=0; ($cursorposx - $screenx) * $scale / 1")
-    cursorposy=$(hyprctl cursorpos -j | jq '.y' 2>/dev/null) || cursorposy=540
+    cursorposy=$(hyprctl cursorpos -j 2>/dev/null | jq '.y' 2>/dev/null)
+    [[ "$cursorposy" =~ ^-?[0-9]+$ ]] || cursorposy=540
     cursorposy=$(bc <<< "scale=0; ($cursorposy - $screeny) * $scale / 1")
     cursorposy_inverted=$((screensizey - cursorposy))
 
@@ -333,7 +365,7 @@ switch() {
                 set_wallpaper_path "$imgpath"
 
                 local video_path="$imgpath"
-                monitors=$(hyprctl monitors -j | jq -r '.[] | .name')
+                monitors=$(monitors_json | jq -r '.[] | .name')
                 rm -f "$MPV_SOCKET_PREFIX"*.sock
                 for monitor in $monitors; do
                     mpvpaper $MPVPAPER_FLAGS -o "$VIDEO_OPTS input-ipc-server=$MPV_SOCKET_PREFIX$monitor.sock" "$monitor" "$video_path" &
@@ -439,7 +471,7 @@ switch() {
         done
     fi
 
-    matugen --config "$XDG_CONFIG_HOME/matugen/config-end4-niri.toml" "${matugen_args[@]}"
+    matugen "${matugen_args[@]}"
 
     if [[ -n "$colors_lock_flag" ]]; then
         if [[ -f "$colors_json_path" ]]; then
@@ -471,8 +503,8 @@ switch() {
         update_icon_scheme "$mode_flag"
     fi
 
-    max_width_desired="$(hyprctl monitors -j | jq '([.[].width] | min)' | xargs)"
-    max_height_desired="$(hyprctl monitors -j | jq '([.[].height] | min)' | xargs)"
+    max_width_desired="$(monitors_json | jq '([.[].width] | min)' | xargs)"
+    max_height_desired="$(monitors_json | jq '([.[].height] | min)' | xargs)"
     post_process "$max_width_desired" "$max_height_desired" "$imgpath" "$colors_lock_flag"
 }
 

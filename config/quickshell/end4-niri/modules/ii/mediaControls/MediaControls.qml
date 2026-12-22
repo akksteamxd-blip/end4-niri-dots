@@ -110,6 +110,29 @@ Scope {
         }
     }
 
+    // The popup used to stay on screen showing "No active player" forever when
+    // the last player vanished while it was open, because nothing watched the
+    // player list - only opening/closing the Loader was handled.
+    readonly property bool noPlayers: root.realPlayers.length === 0
+    onNoPlayersChanged: {
+        if (root.noPlayers && GlobalStates.mediaControlsOpen)
+            noPlayerCloseTimer.restart();
+        else
+            noPlayerCloseTimer.stop();
+    }
+
+    Timer {
+        id: noPlayerCloseTimer
+        interval: 3000
+        repeat: false
+        onTriggered: {
+            // Small grace period so short MPRIS dropouts (track change, player
+            // restart) don't yank the popup away.
+            if (root.realPlayers.length === 0)
+                GlobalStates.mediaControlsOpen = false;
+        }
+    }
+
     Loader {
         id: mediaControlsLoader
         active: GlobalStates.mediaControlsOpen
@@ -117,6 +140,8 @@ Scope {
             if (!mediaControlsLoader.active && root.realPlayers.length === 0) {
                 GlobalStates.mediaControlsOpen = false;
             }
+            if (mediaControlsLoader.active && root.noPlayers)
+                noPlayerCloseTimer.restart();
         }
 
         sourceComponent: PanelWindow {
@@ -129,6 +154,11 @@ Scope {
             implicitHeight: playerColumnLayout.implicitHeight
             color: "transparent"
             WlrLayershell.namespace: "quickshell:mediaControls"
+            // Same treatment as sidebarRight/overview on niri: dismissable
+            // panels live in Overlay so the fullscreen click-catcher (Top layer)
+            // still catches click-outside, and OnDemand lets Escape reach us.
+            WlrLayershell.layer: WM.compositor === "niri" ? WlrLayer.Overlay : WlrLayer.Top
+            WlrLayershell.keyboardFocus: WM.compositor === "niri" ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
             anchors {
                 top: true
@@ -166,6 +196,14 @@ Scope {
 
             mask: Region {
                 item: root.meaningfulPlayers.length === 1 && playerColumnLayout.firstCard ? playerColumnLayout.firstCard : playerColumnLayout
+            }
+
+            // niri has no focus grab to dismiss the popup on Escape (only
+            // Hyprland gets that for free), so handle it in the surface itself.
+            Item {
+                anchors.fill: parent
+                focus: true
+                Keys.onEscapePressed: GlobalStates.mediaControlsOpen = false
             }
 
             Component.onCompleted: {
@@ -264,18 +302,22 @@ Scope {
     IpcHandler {
         target: "mediaControls"
 
+        // Always drive GlobalStates, never mediaControlsLoader.active directly:
+        // assigning to the Loader's active property breaks the declarative
+        // binding to GlobalStates.mediaControlsOpen, after which click-outside /
+        // Escape / every other close path silently stops working.
         function toggle(): void {
-            mediaControlsLoader.active = !mediaControlsLoader.active;
-            if (mediaControlsLoader.active)
+            GlobalStates.mediaControlsOpen = !GlobalStates.mediaControlsOpen;
+            if (GlobalStates.mediaControlsOpen)
                 Notifications.timeoutAll();
         }
 
         function close(): void {
-            mediaControlsLoader.active = false;
+            GlobalStates.mediaControlsOpen = false;
         }
 
         function open(): void {
-            mediaControlsLoader.active = true;
+            GlobalStates.mediaControlsOpen = true;
             Notifications.timeoutAll();
         }
     }

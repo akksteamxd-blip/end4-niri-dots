@@ -7,7 +7,7 @@ binds {
     Mod+Alt+K hotkey-overlay-title="end4: osk toggle" { spawn-sh "qs -c end4-niri ipc call osk toggle"; }
     Mod+M hotkey-overlay-title="end4: mediaControls toggle" { spawn-sh "qs -c end4-niri ipc call mediaControls toggle"; }
     Mod+G hotkey-overlay-title="end4: overlay toggle" { spawn-sh "qs -c end4-niri ipc call overlay toggle"; }
-    Mod+Alt+J hotkey-overlay-title="end4: bar toggle" { spawn-sh "qs -c end4-niri ipc call bar toggle"; }
+    Mod+J hotkey-overlay-title="end4: bar toggle" { spawn-sh "qs -c end4-niri ipc call bar toggle"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -c end4-niri ipc call brightness increment || brightnessctl s 5%+"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -c end4-niri ipc call brightness decrement || brightnessctl s 5%-"; }
     Mod+Ctrl+T hotkey-overlay-title="end4: wallpaperSelector toggle" { spawn-sh "qs -c end4-niri ipc call wallpaperSelector toggle"; }

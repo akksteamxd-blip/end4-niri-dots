@@ -46,11 +46,20 @@ Item {
 
     // niri: вместо копии обоев размытие делает композитор (ext-background-effect).
     // Регион размытия приближается горизонтальными полосами по контуру печеньки.
+    // На экране блокировки регистрация полос бесполезна — поверхность блокировки
+    // не может использовать BackgroundEffect панели фона.
+    property bool forceNoNiriBlur: false
     readonly property bool niriBlur: WM.compositor === "niri" && root.blurWidgets
+        && !forceNoNiriBlur
         && !Config.options.background.widgets.clock.cookie.constantlyRotate
     readonly property real niriTintOpacity: 1 - (Config.options.background.widgets.transparency ?? 0.45)
     readonly property int niriCookieStripCount: 256
     readonly property int niriCookieSampleSteps: 1024
+    // niri's blur region is made of integer logical-pixel rectangles, so its
+    // boundary is stair-stepped. Keep the region slightly inside the cookie so
+    // the stair-steps stay hidden under the smooth tint shape; the remaining
+    // 1-2 px rim is too thin to read as an outline.
+    readonly property real niriBlurInset: 1.2
 
     readonly property var niriCookieContour: {
         const size = root.implicitSize
@@ -103,6 +112,14 @@ Item {
                     const p = cubic.pointOnCurve(i / perCubic)
                     points.push({ x: p.x * root.width, y: p.y * root.height })
                 }
+            }
+        }
+
+        const scale = Math.max(0, 1 - (2 * root.niriBlurInset) / size)
+        for (let i = 0; i < points.length; i++) {
+            points[i] = {
+                x: cx + (points[i].x - cx) * scale,
+                y: cy + (points[i].y - cy) * scale
             }
         }
 
