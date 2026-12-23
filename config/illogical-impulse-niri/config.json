@@ -182,9 +182,9 @@
                 "showOnlyWhenLocked": false,
                 "style": "cookie",
                 "styleLocked": "cookie",
-                "x": 708,
-                "y": 432,
-                "z": 115
+                "x": 852,
+                "y": 384,
+                "z": 117
             },
             "customImage": {
                 "enable": false,
@@ -255,7 +255,7 @@
                 "placementStrategy": "free",
                 "x": 12,
                 "y": 216,
-                "z": 110
+                "z": 116
             },
             "resources": {
                 "enable": true,
@@ -475,11 +475,6 @@
                 "widget": "utilButtons"
             },
             {
-                "mode": "pills",
-                "radius": 12,
-                "widget": "resources"
-            },
-            {
                 "borderColor": "transparent",
                 "mode": "pills",
                 "radius": 10,
@@ -540,12 +535,12 @@
         "height": 60,
         "hoverRegionHeight": 2,
         "hoverToReveal": true,
-        "iconSize": 33,
+        "iconSize": 32,
         "iconSpacing": 0,
         "ignoredAppRegexes": [
         ],
-        "magnification": 1.2,
-        "magnify": false,
+        "magnification": 1.3,
+        "magnify": true,
         "monochromeIcons": true,
         "pinnedApps": [
             "org.kde.dolphin",
@@ -553,13 +548,13 @@
         ],
         "pinnedOnStartup": false,
         "position": "bottom",
-        "radius": 23,
-        "showAppsButton": true,
+        "radius": 26,
+        "showAppsButton": false,
         "showBackground": true,
         "showBorder": true,
         "showMedia": true,
-        "showPinButton": true,
-        "showPreviews": true,
+        "showPinButton": false,
+        "showPreviews": false,
         "style": "float"
     },
     "hacks": {
@@ -675,16 +670,16 @@
             "radius": 100,
             "size": 40
         },
-        "centerClock": true,
+        "centerClock": false,
         "launchOnStartup": false,
         "materialShapeChars": true,
         "security": {
             "requirePasswordToPower": false,
-            "unlockKeyring": true
+            "unlockKeyring": false
         },
         "showLockedText": true,
-        "showMedia": true,
-        "showToolbars": true,
+        "showMedia": false,
+        "showToolbars": false,
         "showWidgets": false,
         "useHyprlock": false
     },
